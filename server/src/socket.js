@@ -73,3 +73,14 @@ export function emitTable(table) {
   const payload = typeof table.toJSON === 'function' ? table.toJSON() : table
   io.to(`restaurant:${table.restaurantId}`).emit('table:updated', payload)
 }
+
+export function emitWaiterCall(table, note = '') {
+  if (!io) return
+  io.to(`restaurant:${table.restaurantId}`).emit('waiter:call', {
+    id: `${table._id}-${Date.now()}`,
+    tableId: table._id,
+    tableName: table.name,
+    note: note || 'Needs assistance',
+    createdAt: new Date().toISOString(),
+  })
+}

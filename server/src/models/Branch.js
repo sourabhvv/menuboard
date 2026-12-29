@@ -6,6 +6,7 @@ const branchSchema = new mongoose.Schema(
     name: { type: String, required: true, trim: true, maxlength: 80 },
     address: { type: String, default: '', maxlength: 160 },
     isDefault: { type: Boolean, default: false },
+    floorElements: { type: Array, default: [] },
   },
   { timestamps: true },
 )

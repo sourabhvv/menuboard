@@ -10,6 +10,10 @@ const tableSchema = new mongoose.Schema(
     occupancy: { type: String, enum: ['vacant', 'occupied'], default: 'vacant', index: true },
     occupiedAt: { type: Date, default: null },
     clearedAt: { type: Date, default: null },
+    x: { type: Number, default: 0 },
+    y: { type: Number, default: 0 },
+    shape: { type: String, enum: ['square', 'round', 'rectangle'], default: 'square' },
+    seats: { type: Number, default: 4, min: 1, max: 20 },
   },
   { timestamps: true },
 )

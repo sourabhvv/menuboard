@@ -50,6 +50,13 @@ export async function updateTable(restaurantId, tableId, body) {
     table.branchId = branch._id
   }
   if (body.isActive != null) table.isActive = Boolean(body.isActive)
+  if (body.x != null && Number.isFinite(Number(body.x))) table.x = Number(body.x)
+  if (body.y != null && Number.isFinite(Number(body.y))) table.y = Number(body.y)
+  if (['square', 'round', 'rectangle'].includes(body.shape)) table.shape = body.shape
+  if (body.seats != null) {
+    const seats = Number(body.seats)
+    if (Number.isFinite(seats) && seats >= 1 && seats <= 20) table.seats = seats
+  }
   await table.save()
   emitTable(table)
   return table
